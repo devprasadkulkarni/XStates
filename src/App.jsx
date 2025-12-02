@@ -10,7 +10,7 @@ const App = () => {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        fetch("https://crio-location-selector.onrender.com/countries")
+        fetch("https://location-selector.labs.crio.do/countries")
             .then((res) => res.json())
             .then((countries) => setData((prev) => ({ ...prev, countries })))
             .catch(() => setError("Failed to fetch countries"));
@@ -30,7 +30,7 @@ const App = () => {
             if (value) {
                 try {
                     const res = await fetch(
-                        `https://crio-location-selector.onrender.com/country=${value}/states`
+                        `https://location-selector.labs.crio.do/country=${value}/states`
                     );
                     const states = await res.json();
                     setData((prev) => ({ ...prev, states }));
@@ -50,7 +50,7 @@ const App = () => {
             if (value) {
                 try {
                     const res = await fetch(
-                        `https://crio-location-selector.onrender.com/country=${data.selected.country}/state=${value}/cities`
+                        `https://location-selector.labs.crio.do/country=${data.selected.country}/state=${value}/cities`
                     );
                     const cities = await res.json();
                     setData((prev) => ({ ...prev, cities }));
